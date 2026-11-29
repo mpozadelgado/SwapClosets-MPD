@@ -139,8 +139,11 @@ public class SolicitudesServiceImpl implements ISolicitudesService {
 
         String nuevo = dto.estado().toUpperCase();
         String actual = solicitud.getEstado();
-        Integer propietaria = solicitud.getPrenda().getPerfil().getId();
         Integer solicitante = solicitud.getPerfil().getId();
+        Integer propietaria = solicitud.getPrenda().getPerfil().getId();
+        if (propietaria.equals(solicitante) && solicitud.getPrendaOfrecida() != null) {
+            propietaria = solicitud.getPrendaOfrecida().getPerfil().getId();
+        }
         Integer quien = dto.idPerfil();
 
         if (!quien.equals(propietaria) && !quien.equals(solicitante)) {
