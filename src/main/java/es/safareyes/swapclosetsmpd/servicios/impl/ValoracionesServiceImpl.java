@@ -76,6 +76,9 @@ public class ValoracionesServiceImpl implements IValoracionesService {
 
         Integer solicitante = solicitud.getPerfil().getId();
         Integer propietaria = solicitud.getPrenda().getPerfil().getId();
+        if (propietaria.equals(solicitante) && solicitud.getPrendaOfrecida() != null) {
+            propietaria = solicitud.getPrendaOfrecida().getPerfil().getId();
+        }
         Integer autor = dto.getIdAutor();
 
         if (!autor.equals(solicitante) && !autor.equals(propietaria)) {

@@ -99,6 +99,9 @@ public class MensajesServiceImpl implements IMensajesService {
     private Integer otraPersona(Solicitudes solicitud, Integer idPerfil) {
         Integer solicitante = solicitud.getPerfil().getId();
         Integer propietaria = solicitud.getPrenda().getPerfil().getId();
+        if (propietaria.equals(solicitante) && solicitud.getPrendaOfrecida() != null) {
+            propietaria = solicitud.getPrendaOfrecida().getPerfil().getId();
+        }
         if (idPerfil.equals(solicitante)) {
             return propietaria;
         }
