@@ -1,0 +1,1514 @@
+{
+  "info": {
+    "name": "SwapCloset API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Parte 1 · Categorías",
+      "item": [
+        {
+          "name": "1.1 · Ver las categorías → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/categorias",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categorias"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "Extra · Crear la categoría Camisetas → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/categorias",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categorias"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Camisetas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parte 2 · Prendas",
+      "item": [
+        {
+          "name": "2.1 · Publicar una prenda → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta de rayas\",\n  \"descripcion\": \"Camiseta de algodón, muy cómoda\",\n  \"talla\": \"S\",\n  \"estado\": \"Buen estado\",\n  \"idPerfil\": 3,\n  \"idCategoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.2 · Sin título → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"descripcion\": \"Camiseta de algodón, muy cómoda\",\n  \"talla\": \"S\",\n  \"estado\": \"Buen estado\",\n  \"idPerfil\": 3,\n  \"idCategoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.3 · Perfil que no existe → 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta de rayas\",\n  \"descripcion\": \"Camiseta de algodón, muy cómoda\",\n  \"talla\": \"S\",\n  \"estado\": \"Buen estado\",\n  \"idPerfil\": 99,\n  \"idCategoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.4 · Buscar prendas → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas?page=0&size=20",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "2.5a · Buscar por talla S → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas?talla=S",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "query": [
+                {
+                  "key": "talla",
+                  "value": "S"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "2.5b · Buscar por texto vestido → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas?texto=vestido",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "query": [
+                {
+                  "key": "texto",
+                  "value": "vestido"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "2.6 · Ver el detalle → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "2.7 · Prenda que no existe → 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/999",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "999"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "2.8 · Modificar la prenda → 200",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta de rayas azul\",\n  \"descripcion\": \"Camiseta de algodón, como nueva\",\n  \"talla\": \"S\",\n  \"estado\": \"Casi nuevo\",\n  \"idPerfil\": 3,\n  \"idCategoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.9 · Modificar una prenda que no es tuya → 422",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta de rayas azul\",\n  \"descripcion\": \"Camiseta de algodón, como nueva\",\n  \"talla\": \"S\",\n  \"estado\": \"Casi nuevo\",\n  \"idPerfil\": 2,\n  \"idCategoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parte 3 · Usuarios",
+      "item": [
+        {
+          "name": "3.1 · Ver un perfil público → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/2",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "2"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "3.2 · Editar un perfil → 200",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/3",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "3"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marta\",\n  \"apellido1\": \"Ruiz\",\n  \"biografia\": \"Me encanta el estilo vintage\",\n  \"talla\": \"M\",\n  \"idsEstilos\": [\n    1,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.3 · Sin estilos → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/3",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "3"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marta\",\n  \"apellido1\": \"Ruiz\",\n  \"biografia\": \"Me encanta el estilo vintage\",\n  \"talla\": \"M\",\n  \"idsEstilos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.4 · Demasiados estilos → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/3",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "3"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marta\",\n  \"apellido1\": \"Ruiz\",\n  \"biografia\": \"Me encanta el estilo vintage\",\n  \"talla\": \"M\",\n  \"idsEstilos\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.5 · Perfiles afines → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/afines?idPerfil=2",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "afines"
+              ],
+              "query": [
+                {
+                  "key": "idPerfil",
+                  "value": "2"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "3.6 · Perfil que no existe → 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/99",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "99"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parte 4 · Solicitudes",
+      "item": [
+        {
+          "name": "4.1 · Crear un intercambio → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"INTERCAMBIO\",\n  \"idPerfil\": 2,\n  \"idPrenda\": 4,\n  \"idPrendaOfrecida\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.2 · Repetirla → 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"INTERCAMBIO\",\n  \"idPerfil\": 2,\n  \"idPrenda\": 4,\n  \"idPrendaOfrecida\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.3 · Pedir tu propia prenda → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"PRESTAMO\",\n  \"fechafin\": \"2026-12-10\",\n  \"idPerfil\": 2,\n  \"idPrenda\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.4 · Préstamo de más de 30 días → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"PRESTAMO\",\n  \"fechafin\": \"2027-06-01\",\n  \"idPerfil\": 3,\n  \"idPrenda\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.5 · Préstamo sin fecha → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"PRESTAMO\",\n  \"idPerfil\": 3,\n  \"idPrenda\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.6 · Tipo que no existe → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiposolicitud\": \"VENTA\",\n  \"idPerfil\": 3,\n  \"idPrenda\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.7a · Solicitudes recibidas de Marta → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes?idPerfil=3&bandeja=recibidas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "idPerfil",
+                  "value": "3"
+                },
+                {
+                  "key": "bandeja",
+                  "value": "recibidas"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "4.7b · Solicitudes enviadas de Lucía → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes?idPerfil=2&bandeja=enviadas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "idPerfil",
+                  "value": "2"
+                },
+                {
+                  "key": "bandeja",
+                  "value": "enviadas"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "4.8 · La que pide intenta aceptar → 422",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/estado",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "estado"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ACEPTADA\",\n  \"idPerfil\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.9 · La dueña acepta → 200",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/estado",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "estado"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ACEPTADA\",\n  \"idPerfil\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.10 · Las prendas desaparecen del catálogo → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "4.11 · Cancelar una aceptada → 422",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/estado",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "estado"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"idPerfil\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.12 · Finalizar el intercambio → 200",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/estado",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "estado"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"FINALIZADA\",\n  \"idPerfil\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.13a · El vestido ahora es de Marta → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/2",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "2"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "4.13b · La camiseta ahora es de Lucía → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "4.14 · Estado inventado → 422",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/estado",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "estado"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"PERDIDA\",\n  \"idPerfil\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parte 5 · Chat y valoraciones",
+      "item": [
+        {
+          "name": "5.1 · Lucía escribe → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/mensajes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "mensajes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"¡Hola Marta! ¿Quedamos mañana para el cambio?\",\n  \"idEmisor\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.2 · Marta responde → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/mensajes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "mensajes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"¡Perfecto! A las 17:00 en la biblioteca\",\n  \"idEmisor\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.3 · Alguien de fuera → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/mensajes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "mensajes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Hola\",\n  \"idEmisor\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.4 · Mensaje vacío → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/mensajes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "mensajes"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"\",\n  \"idEmisor\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.5 · Ver la conversación → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/mensajes?idPerfil=3",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "mensajes"
+              ],
+              "query": [
+                {
+                  "key": "idPerfil",
+                  "value": "3"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "5.6 · Lucía valora a Marta → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/valoraciones",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "valoraciones"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"puntuacion\": 4,\n  \"comentario\": \"Muy amable y la camiseta estaba genial\",\n  \"idAutor\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.7 · Valorar dos veces → 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/valoraciones",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "valoraciones"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"puntuacion\": 4,\n  \"comentario\": \"Muy amable y la camiseta estaba genial\",\n  \"idAutor\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.8 · Puntuación fuera de rango → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/solicitudes/2/valoraciones",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                "2",
+                "valoraciones"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"puntuacion\": 6,\n  \"comentario\": \"Muy amable y la camiseta estaba genial\",\n  \"idAutor\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5.9 · La reputación de Marta → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/usuarios/3",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usuarios",
+                "3"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parte 6 · Retirar e informe",
+      "item": [
+        {
+          "name": "6.1 · Retirar la camiseta → 204",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "6.2 · Ya no sale en la búsqueda → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "6.3 · Pero sigue guardada → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "6.4 · Retirar una que no existe → 404",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/prendas/999",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prendas",
+                "999"
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "6.5 · Informe de actividad → 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/informes/actividad?desde=2026-01-01&hasta=2027-12-31",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "informes",
+                "actividad"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2027-12-31"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        },
+        {
+          "name": "6.6 · Fechas al revés → 422",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/informes/actividad?desde=2027-12-31&hasta=2026-01-01",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "informes",
+                "actividad"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2027-12-31"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-01-01"
+                }
+              ],
+              "protocol": "http",
+              "port": "8081"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
