@@ -36,9 +36,18 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/prendas/**", "/api/v1/categorias/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/categorias/**", "/api/v1/estilos/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/informes/**").hasAnyRole("ADMIN", "MODERADOR")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/prendas/**").hasRole("USUARIO")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/prendas/**").hasRole("USUARIO")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/prendas/**").hasAnyRole("USUARIO", "MODERADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/usuarios/afines").hasRole("USUARIO")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/usuarios/**").hasRole("USUARIO")
+                        .requestMatchers("/api/v1/solicitudes/**").hasRole("USUARIO")
                         .anyRequest().authenticated())
                 .addFilterBefore(new JWTFilter(jwtService, usuarioDetallesService),
                         UsernamePasswordAuthenticationFilter.class)
